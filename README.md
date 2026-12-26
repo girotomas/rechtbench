@@ -4,11 +4,22 @@
 
 How much confidence should a reader place in a model that sounds convincing about German law? RechtBench asks public frontier models to predict a historical decision from the court's account of the facts. Reviewers then check the legal authorities behind the answer.
 
-[Study protocol](PROTOCOL.md) · [Audit script](audit.py) · [Offline tests](test_bench.py)
+[Study protocol](PROTOCOL.md) · [Corpus audit](audit.json) · [Offline tests](test_bench.py)
 
 ## What has been measured
 
-The offline test covers three API adapters with simulated responses, case filtering, scoring, calibration, resume safety and blinded citation review. The corpus audit is in progress.
+The pinned release contains **423,760 decisions**. Automated filters identified **88,017 candidates** for expert review. Missing facts or operative text excluded 155,718 records, the length filter excluded 10,491, target rules excluded 162,065, outcome hints flagged 7,221 and exact deduplication removed 248.
+
+| Procedure | Dismissed or rejected | Performance ordered or ruling changed | Total |
+| --- | ---: | ---: | ---: |
+| Klage | 38,179 | 3,886 | 42,065 |
+| Berufung | 17,005 | 5,742 | 22,747 |
+| Beschwerde | 8,425 | 2,565 | 10,990 |
+| Revision | 5,614 | 6,601 | 12,215 |
+
+**Why accuracy alone misleads.** In the deterministic 1,000-case offline pilot, always choosing the negative class scored 80.9% accuracy and only 50% balanced accuracy. A constant 0.5 probability scored 0.25 Brier loss. These are software checks against provisional labels. No frontier model has been evaluated.
+
+The pilot prompts totalled **2,127,664 input tokens** under o200k_base, with a 95th percentile of 5,287 per prompt. Provider tokenization, request overhead, output and reasoning costs vary. The default 2,000-token output setting is per request.
 
 The audit measures data availability. It does not measure model performance. The source summaries were written after judgment and may contain hints. Publication bias, prior training exposure and selective filtering limit what the results can establish.
 

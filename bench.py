@@ -177,6 +177,12 @@ def metrics(pairs):
         return {"valid": 0}
     correct = sum((p > 0.5) == y for p, y in pairs)
     acc = correct / n
+    positives = sum(y for p, y in pairs)
+    balanced = None
+    if 0 < positives < n:
+        sensitivity = sum(p > 0.5 for p, y in pairs if y) / positives
+        specificity = sum(p <= 0.5 for p, y in pairs if not y) / (n - positives)
+        balanced = (sensitivity + specificity) / 2
     z = 1.96
     center = (acc + z * z / (2 * n)) / (1 + z * z / n)
     half = z * math.sqrt((acc * (1 - acc) + z * z / (4 * n)) / n) / (1 + z * z / n)
@@ -186,6 +192,7 @@ def metrics(pairs):
     return {
         "valid": n,
         "accuracy": acc,
+        "balanced_accuracy": balanced,
         "wilson95": [center - half, center + half],
         "positive_rate": sum(y for p, y in pairs) / n,
         "brier": sum((p - y) ** 2 for p, y in pairs) / n,

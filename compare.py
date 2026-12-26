@@ -30,6 +30,7 @@ def compare(sample, paths):
             correct / len(gold),
             len(common),
             paired["accuracy"],
+            paired["balanced_accuracy"],
             paired["brier"],
             paired["ece10"],
         ]
@@ -49,6 +50,7 @@ if __name__ == "__main__":
             "accuracy_all",
             "common",
             "paired_accuracy",
+            "paired_balanced_accuracy",
             "paired_brier",
             "paired_ece10",
         ]

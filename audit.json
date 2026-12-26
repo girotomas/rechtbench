@@ -1,0 +1,59 @@
+{
+  "sha256": "14f75f2f4ff5b620a11e1e99ad867e951bc5472ab6540f7fb076ae41fdb636af",
+  "flow": {
+    "records": 423760,
+    "ambiguous_or_other": 162065,
+    "missing": 155718,
+    "candidate": 88017,
+    "leak_risk": 7221,
+    "length": 10491,
+    "duplicate": 248
+  },
+  "candidates_by_task_and_label": [
+    [
+      "Berufung",
+      "erfolglos",
+      17005
+    ],
+    [
+      "Berufung",
+      "Änderung",
+      5742
+    ],
+    [
+      "Beschwerde",
+      "erfolglos",
+      8425
+    ],
+    [
+      "Beschwerde",
+      "Änderung",
+      2565
+    ],
+    [
+      "Klage",
+      "abgewiesen",
+      38179
+    ],
+    [
+      "Klage",
+      "verurteilt",
+      3886
+    ],
+    [
+      "Revision",
+      "erfolglos",
+      5614
+    ],
+    [
+      "Revision",
+      "Änderung",
+      6601
+    ]
+  ],
+  "pilot": {
+    "n": 1000,
+    "input_tokens_o200k_base": 2127664,
+    "p95": 5287
+  }
+}

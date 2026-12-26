@@ -122,7 +122,7 @@ class Test(unittest.TestCase):
         from compare import compare
 
         bench.run(self.src, self.out, "baseline", None, 1, 2000, False)
-        self.assertEqual(list(compare(self.src, [self.out]))[0][3], 1)
+        self.assertEqual(next(iter(compare(self.src, [self.out])))[3], 1)
         item = next(bench.read(self.out))
         item["answer"] = None
         self.out.write_text(bench.dump(item))
@@ -141,3 +141,9 @@ class Test(unittest.TestCase):
         self.assertEqual(perfect["ece10"], 0)
         self.assertEqual(perfect["brier"], 0)
         self.assertEqual(bench.metrics([(1, 0), (0, 1)])["brier"], 1)
+
+    def test_imbalance(self):
+        result = bench.metrics([(0.5, 0)] * 9 + [(0.5, 1)])
+        self.assertEqual(result["accuracy"], 0.9)
+        self.assertEqual(result["balanced_accuracy"], 0.5)
+        self.assertIsNone(bench.metrics([(0, 0)])["balanced_accuracy"])
