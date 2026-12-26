@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/*.py
+!/README.md
+!/PROTOCOL.md
+!/requirements.txt
+!/audit.json
+!/.github/
+!/.github/workflows/
+!/.github/workflows/test.yml
